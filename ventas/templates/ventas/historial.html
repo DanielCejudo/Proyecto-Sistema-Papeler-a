@@ -1,0 +1,88 @@
+{% extends 'inventario/base.html' %}
+
+{% block title %}Historial de Ventas{% endblock %}
+
+{% block content %}
+<!-- Cabecera -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="text-dark mb-0">💰 Historial de Ventas</h2>
+        <small class="text-muted">Registro consolidado de salidas de inventario e ingresos</small>
+    </div>
+    <a href="{% url 'lista_productos' %}" class="btn btn-secondary">⬅️ Volver al Inventario</a>
+</div>
+
+<!-- Tarjetas de Resumen (Métricas Clave) -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 border-start border-4 border-info">
+            <div class="card-body">
+                <div class="text-muted text-uppercase fw-semibold small">Artículos Vendidos</div>
+                <h3 class="fw-bold mt-2 mb-0 text-dark">{{ total_unidades }} <small
+                        class="text-muted fs-6">piezas</small></h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 border-start border-4 border-success">
+            <div class="card-body">
+                <div class="text-muted text-uppercase fw-semibold small">Ingresos Totales</div>
+                <h3 class="fw-bold mt-2 mb-0 text-success">${{ total_ingresos|floatformat:2 }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 border-start border-4 border-primary">
+            <div class="card-body">
+                <div class="text-muted text-uppercase fw-semibold small">Ventas Realizadas</div>
+                <h3 class="fw-bold mt-2 mb-0 text-primary">{{ ventas|length }} <small
+                        class="text-muted fs-6">tickets</small></h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabla de Detalles -->
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <table class="table table-hover table-striped mb-0 align-middle">
+            <thead class="table-info">
+                <tr>
+                    <th class="ps-3">Fecha y Hora</th>
+                    <th>Producto Vendido</th>
+                    <th class="text-center">Cantidad</th>
+                    <th class="text-end pe-3">Total Cobrado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for venta in ventas %}
+                <tr>
+                    <td class="ps-3 text-muted">{{ venta.fecha_venta|date:"d/m/Y H:i" }}</td>
+                    <td class="fw-bold">{{ venta.producto.nombre }}</td>
+                    <td class="text-center">
+                        <span class="badge bg-light text-dark border">{{ venta.cantidad }}</span>
+                    </td>
+                    <td class="text-end pe-3 text-success fw-bold">${{ venta.total|floatformat:2 }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted p-4">No hay ventas registradas todavía.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            {% if ventas %}
+            <!-- Pie de tabla con la consolidación alineada por columna -->
+            <tfoot class="table-light border-top border-2">
+                <tr class="fw-bold">
+                    <td colspan="2" class="ps-3 text-end text-uppercase small text-muted">Totales Generales:</td>
+                    <td class="text-center text-dark">{{ total_unidades }}</td>
+                    <td class="text-end pe-3 text-success fs-5">${{ total_ingresos|floatformat:2 }}</td>
+                </tr>
+            </tfoot>
+            {% endif %}
+        </table>
+    </div>
+</div>
+{% endblock %}
