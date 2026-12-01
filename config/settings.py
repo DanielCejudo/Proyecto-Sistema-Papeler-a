@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,28 +21,38 @@ BASE_DIR = Path(__file__).resolve().parent.parent    # nos dice para indicar don
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-!)@_t&e8%!x-qzt9kl14^mata^-=&r8+9om73+=(11i+p*)+mp' #mejora encriotacion de usuarios 
+# Se lee desde el archivo .env para no subir secretos reales al repositorio Git
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-clave-temporal-desarrollo') # mejora encriptacion de usuarios 
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True  #esto es para saber si estamos en modo desarrollo o en producción, false ya es en modo producción
+# False en producción; se controla desde el .env
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'  # esto es para saber si estamos en modo desarrollo o en producción, false ya es en modo producción
 
-ALLOWED_HOSTS = ['*']    #Esto nos permite saber que dikrecciones tiene permitido consultar nuestro servidor
+# Lee los hosts permitidos separados por coma desde el .env
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')    # Esto nos permite saber que direcciones tiene permitido consultar nuestro servidor
+
+# Necesario para que los formularios (CSRF) funcionen correctamente detrás del proxy Nginx
+CSRF_TRUSTED_ORIGINS = [
+    'http://localhost',
+    'http://127.0.0.1',
+    'http://localhost:8080',
+]
 
 
 # Application definition
   
-INSTALLED_APPS = [     #  estos son proyectos, y los proyectos se dividen en diferentes aplicaciones, las aplicaciones son las siguientes, en este caso tienes inventario y ventas
+INSTALLED_APPS = [     # estos son proyectos, y los proyectos se dividen en diferentes aplicaciones, las aplicaciones son las siguientes, en este caso tienes inventario y ventas
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'inventario' ,
+    'inventario',
     'ventas',
 ]
 
-MIDDLEWARE = [ #para decirle a django si va a procesar cierto tipo de datos de alguna forma
+MIDDLEWARE = [ # para decirle a django si va a procesar cierto tipo de datos de alguna forma
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -73,15 +84,15 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
-
+# Toma las credenciales directamente del archivo .env
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'papeleria_db',
-        'USER': 'papeleria_user',
-        'PASSWORD': 'password123',
-        'HOST': 'db',
-        'PORT': '5432',
+        'NAME': os.environ.get('POSTGRES_DB', 'papeleria_db'),
+        'USER': os.environ.get('POSTGRES_USER', 'papeleria_user'),
+        'PASSWORD': os.environ.get('POSTGRES_PASSWORD', 'password123'),
+        'HOST': os.environ.get('DB_HOST', 'db'),
+        'PORT': os.environ.get('DB_PORT', '5432'),
     }
 }
 
@@ -108,9 +119,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'es-mx'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/Mexico_City'
 
 USE_I18N = True
 
@@ -120,9 +131,12 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'  # Carpeta compartida con Nginx para entregar los estilos estáticos
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+LOGIN_URL = '/admin/login/'

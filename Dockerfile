@@ -18,3 +18,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copia el código de tu proyecto
 COPY . /app/
+
+# Convierte saltos de línea de Windows (CRLF) a Linux (LF) y da permisos de ejecución
+RUN sed -i 's/\r$//g' /app/entrypoint.sh && chmod +x /app/entrypoint.sh
+
+# Arranca el script que ejecuta migraciones, staticfiles, superusuario y Gunicorn
+ENTRYPOINT ["/app/entrypoint.sh"]

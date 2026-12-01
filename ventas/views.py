@@ -2,7 +2,9 @@ from django.shortcuts import render, redirect
 from .forms import VentaForm
 from .models import Venta
 from django.db.models import Sum
+from django.contrib.auth.decorators import login_required
 
+@login_required
 def registrar_venta(request):
     if request.method == 'POST':
         form = VentaForm(request.POST)
@@ -37,11 +39,13 @@ def registrar_venta(request):
         
     return render(request, 'ventas/registrar.html', {'form': form})
 
+@login_required
 def historial_ventas(request):
     # Traemos todas las ventas, ordenadas de la más reciente a la más antigua
     ventas = Venta.objects.all().order_by('-fecha_venta')
     return render(request, 'ventas/historial.html', {'ventas': ventas})
 
+@login_required
 def historial_ventas(request):
     ventas = Venta.objects.all().order_by('-fecha_venta')
     
