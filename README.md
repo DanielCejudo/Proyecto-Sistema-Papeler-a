@@ -1,6 +1,6 @@
 # Sistema de Punto de Venta e Inventario para Papelería
 
-Aplicación web desarrollada en **Django 5** con base de datos **PostgreSQL**, servidor de aplicaciones **Gunicorn** y proxy inverso **Nginx**, completamente orquestada mediante **Docker Compose**.
+Aplicación web desarrollada en **Django 5** con base de datos **PostgreSQL 15**, servidor de aplicaciones **Gunicorn** y proxy inverso **Nginx**, completamente orquestada mediante **Docker Compose**.
 
 ## Arquitectura del Sistema
 
@@ -17,7 +17,57 @@ Aplicación web desarrollada en **Django 5** con base de datos **PostgreSQL**, s
 ## Instalación y Despliegue Rápido
 
 1. **Clonar el repositorio:**
+
    ```bash
    git clone [https://github.com/DanielCejudo/Proyecto-Sistema-Papeler-a.git](https://github.com/DanielCejudo/Proyecto-Sistema-Papeler-a.git)
    cd Proyecto-Sistema-Papeler-a
    ```
+
+2. **Configurar las variables de entorno:**
+   Copia la plantilla de ejemplo para generar tu archivo `.env` local:
+
+   ```bash
+   # En Linux / macOS / Git Bash:
+   cp .env.example .env
+
+   # En Windows (CMD):
+   copy .env.example .env
+   ```
+
+3. **Construir y levantar los contenedores:**
+   ```bash
+   docker compose up -d --build
+   ```
+   _(El contenedor web ejecutará automáticamente las migraciones, recolectará los archivos estáticos y creará el usuario administrador de prueba)._
+
+## Acceso al Sistema y Credenciales de Prueba
+
+Una vez levantados los servicios, abre en tu navegador:
+
+- **Módulo de Inventario:** `http://localhost/inventario/`
+- **Módulo de Ventas:** `http://localhost/ventas/registrar/`
+- **Panel de Administración:** `http://localhost/admin/`
+
+**Credenciales de acceso (generadas automáticamente desde `.env`):**
+
+- **Usuario:** `admin`
+- **Contraseña:** `admin_prueba_2026`
+
+## Ejecución de Pruebas Automatizadas
+
+Para correr la suite de pruebas unitarias dentro del contenedor activo:
+
+```bash
+docker compose exec web python manage.py test
+```
+
+## Detener el Proyecto
+
+- Para apagar los contenedores conservando los datos:
+  ```bash
+  docker compose down
+  ```
+- Para apagar y eliminar los volúmenes de base de datos:
+  ```bash
+  docker compose down -v
+  ```
