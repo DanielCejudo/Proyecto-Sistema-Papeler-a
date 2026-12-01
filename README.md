@@ -19,7 +19,7 @@ Aplicación web desarrollada en **Django 5** con base de datos **PostgreSQL 15**
 1. **Clonar el repositorio:**
 
    ```bash
-   git clone [https://github.com/DanielCejudo/Proyecto-Sistema-Papeler-a.git](https://github.com/DanielCejudo/Proyecto-Sistema-Papeler-a.git)
+   git clone git clone https://github.com/DanielCejudo/Proyecto-Sistema-Papeler-a.git
    cd Proyecto-Sistema-Papeler-a
    ```
 
