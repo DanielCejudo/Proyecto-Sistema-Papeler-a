@@ -90,11 +90,11 @@ _Figura 1. Recorrido de las solicitudes y servicios definidos en la configuraci�
 
 El navegador accede al puerto 80 de Nginx. Las solicitudes de la aplicación se envían a web:8000, donde Gunicorn ejecuta Django. La aplicación consulta PostgreSQL a través de la red interna de Compose. Nginx entrega /static/ desde el volumen compartido con el servicio web.
 
-![Imagen 3](imagenes/imagen_03.png)
+![Captura de pantalla](docs/img/reporte/Captura%20de%20pantalla%202026-12-01%20002009.png)
 
 _Figura 2. Captura proporcionada de docker ps: nginx y Django aparecen activos; PostgreSQL figura como healthy._
 
-![Imagen 4](imagenes/imagen_04.png)
+![Captura de pantalla](docs/img/reporte/Captura%20de%20pantalla%202026-12-01%20001953.png)
 
 _Figura 3. Vista de Docker Desktop con los tres contenedores del proyecto en ejecución._
 
