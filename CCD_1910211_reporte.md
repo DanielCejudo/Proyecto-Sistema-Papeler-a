@@ -139,7 +139,7 @@ El panel de administración registra Categoria y Producto. El acceso a las vista
 
 ### 6.1 Consulta del inventario
 
-![Imagen 5](imagenes/imagen_05.png)
+![Captura de pantalla](docs/img/reporte/Captura%20de%20pantalla%202026-12-01%20001614.png)
 
 _Figura 4. Pantalla principal del inventario: productos, existencias y acciones disponibles._
 
@@ -147,7 +147,7 @@ El usuario entra a /inventario/ y consulta código, nombre, categoría, precio d
 
 ### 6.2 Alta de un producto
 
-![Imagen 6](imagenes/imagen_06.png)
+![Captura de pantalla](docs/img/reporte/Captura%20de%20pantalla%202026-12-01%20001623.png)
 
 _Figura 5. Formulario para registrar un producto y establecer sus existencias iniciales._
 
@@ -157,7 +157,7 @@ Al seleccionar Nuevo Producto se abre /inventario/agregar/. Se capturan código 
 
 ### 7.1 Edición de los datos
 
-![Imagen 7](imagenes/imagen_07.png)
+![Captura de pantalla](docs/img/reporte/Captura%20de%20pantalla%202026-12-01%20001915.png)
 
 _Figura 6. Edición de Cuaderno Raya con los valores existentes cargados en el formulario._
 
@@ -165,7 +165,7 @@ Editar abre el formulario asociado al identificador del producto. La captura mue
 
 ### 7.2 Confirmación de eliminación
 
-![Imagen 8](imagenes/imagen_08.png)
+![Captura de pantalla](docs/img/reporte/Captura%20de%20pantalla%202026-12-01%20001922.png)
 
 _Figura 7. Confirmación previa a la eliminación permanente del producto seleccionado._
 
@@ -175,7 +175,7 @@ Eliminar abre una pantalla que identifica el producto y advierte que la acción 
 
 ### 8.1 Registro de una venta
 
-![Imagen 9](imagenes/imagen_09.png)
+![Captura de pantalla](docs/img/reporte/Captura%20de%20pantalla%202026-12-01%20001630.png)
 
 _Figura 8. Formulario de cobro: selección del producto y captura de la cantidad._
 
@@ -185,7 +185,7 @@ Por ejemplo, tres lapiceros con precio de $9.00 producen un importe de $27.00. E
 
 ### 8.2 Rechazo por stock insuficiente
 
-![Imagen 10](imagenes/imagen_10.png)
+![Captura de pantalla](docs/img/reporte/Captura%20de%20pantalla%202026-12-01%20001939.png)
 
 _Figura 9. Intento de vender 20 cuadernos cuando el producto tiene 19 unidades disponibles._
 
@@ -193,7 +193,7 @@ La captura muestra el mensaje “Error: Solo tienes 19 en stock.” junto al for
 
 ## 9. Historial y evidencias de funcionamiento
 
-![Imagen 11](imagenes/imagen_11.png)
+![Captura de pantalla](docs/img/reporte/Captura%20de%20pantalla%202026-12-01%20001639.png)
 
 _Figura 10. Historial de ventas con detalle de operaciones y totales acumulados._
 
@@ -219,7 +219,7 @@ La suma coincide con el resumen mostrado. Los importes representan ingresos por 
 
 La ejecución de docker compose exec web python manage.py test concluyó con tres pruebas exitosas en 0.684 s y sin incidencias en la comprobación del sistema.
 
-![Imagen 12](imagenes/imagen_12.png)
+![Captura de pantalla](docs/img/reporte/Captura%20de%20pantalla%202026-12-01%20003658.png)
 
 _Figura 11. Ejecución satisfactoria de las tres pruebas automatizadas._
 
@@ -247,6 +247,6 @@ Fuentes: README.md, requirements.txt, compose.yaml, Dockerfile, entrypoint.sh, n
 
 Componentes de terceros: Django, Bootstrap, PostgreSQL, psycopg2, Gunicorn, Nginx, actions/checkout@v4 e imágenes base de Python, PostgreSQL y Nginx. La autoría de estos componentes corresponde a sus respectivos proyectos. No se dispone de información para atribuir otros posibles fragmentos externos.
 
-![Imagen 13](imagenes/imagen_13.png)
+![Captura de pantalla](docs/img/reporte/Captura%20de%20pantalla%202026-12-01%20161449.png)
 
-_Figura 12. Dos ejecuciones exitosas de CI - Pruebas y Docker en GitHub Actions._
+_Figura 12. Varias ejecuciones exitosas de CI - Pruebas y Docker en GitHub Actions._
