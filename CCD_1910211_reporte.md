@@ -1,4 +1,4 @@
-![Imagen 1](imagenes/imagen_01.png)
+![Captura de pantalla](docs/img/reporte/Captura%20de%20pantalla%202026-12-01%20155822.png)
 
 **UNIVERSIDAD AUTÓNOMA DEL ESTADO DE MÉXICO**
 
